@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "IP4.hpp"
+#include "SortingAlgorithms.hpp"
 
 /**
  * @class ServerStatus
@@ -55,13 +56,20 @@ public:
         std::stringstream ss;
         ss << "Attempts: " << attempts << std::endl;
         ss << "Num. IPs: " << ipAccess.size() << std::endl;
-        ss << "Avg. Attempts: " << attempts / ipAccess.size() << std::endl;
+        ss << "Avg. Attempts: " << std::fixed << std::setprecision(1)
+           << (float)attempts / ipAccess.size() << std::endl;
 
         ss << std::endl << "==== IP Table ====";
         ss << std::endl << std::left << std::setw(18) << "IP" << "| Attempts" << std::endl;
 
-        for (const auto& pair : ipAccess)
-            ss << std::left << std::setw(18) << pair.first.toString() << "| " << pair.second << std::endl;
+        // sort the ips with the most attempts to the one with the fewest
+        vector<std::pair<IP4, int>> v;
+        for (const auto& pair : ipAccess) v.push_back(pair);
+        mergeSortBy(v, [](const auto& a, const auto& b) { return a.second > b.second; });
+
+        for (const auto& pair : v)
+            ss << std::left << std::setw(18) << pair.first.toString() << "| " << pair.second
+               << std::endl;
         return ss.str();
     }
 
