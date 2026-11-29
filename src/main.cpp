@@ -191,12 +191,34 @@ void shuffled(int N);
  */
 void graphRanking(const vector<Log>& logs);
 
+/**
+ * @brief Aggregates the loaded records by server and gives summary/detail reports.
+ * @param logs Logs to process in their existing order.
+ * @post Builds the server map and displays the server-report menu.
+ */
 void serverAttempts(const vector<Log>& logs);
 
+/**
+ * @brief Prints the server totals in descending attempt-count order.
+ * @param map Accumulated server statistics; it is not changed.
+ */
 void printServersAttempts(const unordered_map<string, ServerStatus>& map);
 
+/**
+ * @brief Prints one server's totals, sorted IP table, and hourly counts.
+ * @details This function prints the server's total attempts, a sorted table of its IP addresses, their attempt counts, and the hourly attempt counts.
+ * @param map Accumulated server statistics; it is not changed.
+ * @param serverName Exact server key to report.
+ * @post Prints hour labels 0 through 23 with their counters.
+ */
 void printServerAttemptsDetails(const unordered_map<string, ServerStatus>& map, string serverName);
 
+/**
+ * @brief Reads the server-report menu option.
+ * @pre The user is prompted to enter a choice.
+ * @post If the input is not a valid option, the user is prompted again.
+ * @return char 'a' for server totals, 'b' for server details, or 'c' to return.
+ */
 char getAttemptsMenuOption();
 
 /**

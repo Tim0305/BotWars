@@ -18,6 +18,8 @@ using namespace std;
 /**
  * @struct ServerRank
  * @brief Associates server with status.
+ * @details The status is stored by value, so copying a ServerRank also copies
+ * that server's per-IP hash table and hourly counters.
  */
 struct ServerRank {
     string server;

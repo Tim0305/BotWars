@@ -31,7 +31,7 @@ public:
     /**
      * @brief Records one access from an IP at the given hour.
      * @param ip Source IP address.
-     * @param hour Hour of day, from 0 to 23.
+     * @param h Hour of day, from 0 to 23.
      * @throws std::invalid_argument If hour is outside 0 to 23.
      * @post Increments this server's total, that IP's count, and the hour count.
      */
@@ -45,10 +45,11 @@ public:
 
     /**
      * @brief Formats the stats of this server: total attempts, number of distinct IPs, the average
-     * attempts per IP of the whole server and a table with the attempts of each IP.
+     * attempts per IP of the whole server and a table with the attempts of each IP sorted from most
+     * to fewest attempts.
      * @details The average is for the server, not for each IP: total attempts divided by the number
-     * of distinct IPs, using integer division (the result is truncated). The IP table only shows
-     * the attempt count of each IP; it has no average column.
+     * of distinct IPs, formatted with one decimal place. The IP table only shows the attempt count
+     * of each IP; it has no average column.
      * @pre At least one IP has been recorded.
      * @return std::string with all the server stats.
      */

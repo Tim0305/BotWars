@@ -158,7 +158,8 @@ public:
 
 /**
  * @brief Enables IP4 to be used as a key in std unordered containers.
- * @details Hash collisions are resolved by the container using IP4::operator==.
+ * @details Equal IP4 values produce equal hashes. Hash collisions are resolved
+ * by the container using IP4::operator==.
  */
 namespace std {
 template <>

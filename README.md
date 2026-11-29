@@ -82,15 +82,17 @@ by hour (0 to 23). `IP4` supplies a hash function for use as an unordered-map ke
 
 The server table is ordered by descending attempt count. For each server it prints
 total attempts, distinct IP count, the average attempts per IP of the server (total
-attempts divided by the distinct IP count, using integer division) and a table with
-the attempt count of each IP. The table has no average column: the average is only
-given for the server. Equal attempt counts have no specified order. The stored hourly
-counters use indices 0 through 23, and the detail display shows the same hours.
+attempts divided by the distinct IP count, formatted to one decimal place) and a table
+with the attempt count of each IP, sorted from most attempts to fewest. The table has
+no average column: the average is only given for the server. Equal attempt counts have
+no specified order in either the server list or IP table. The stored hourly counters
+use indices 0 through 23, and the detail display labels those same hours 0 through 23.
 Hash-table lookups and updates take average O(1) time and worst-case O(n) time due to
 collisions. Ranking s servers copies each server's IP table and sorts the ranking
-vector, so the copying cost depends on the total number of distinct server/IP pairs as
-well as s. The program does not classify suspicious servers; deciding which ones are
-suspicious and interpreting their log messages remain part of the written report.
+vector; the cost depends on the number of servers and distinct server/IP pairs, and
+each IP table is also sorted for display. The program does not classify suspicious
+servers; deciding which ones are suspicious and interpreting their log messages
+remain part of the written report.
 
 ## Monitor Test
 
